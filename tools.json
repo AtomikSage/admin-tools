@@ -1,0 +1,23 @@
+﻿{
+    "port":  5040,
+    "title":  "Admin Tools",
+    "desc":  "Админ-центр: автозагрузка, службы, hosts — всё в одном окне.",
+    "tools":  {
+                  "sm":  {
+                             "port":  5020,
+                             "script":  "startup_manager.py",
+                             "name":  "Startup Manager"
+                         },
+                  "wd":  {
+                             "port":  5021,
+                             "script":  "service_watchdog.py",
+                             "name":  "Service Watchdog"
+                         },
+                  "he":  {
+                             "port":  5022,
+                             "script":  "hosts_editor.py",
+                             "name":  "Hosts Editor"
+                         }
+              },
+    "file":  "admin_tools.py"
+}
