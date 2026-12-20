@@ -1,4 +1,19 @@
-﻿# Admin Tools
+# Admin Tools
+
+Windows admin hub: **Startup Manager**, **Service Watchdog**, **Hosts Editor**, **Password Generator** — in one window with a side menu.
+
+## Features
+- sidebar for switching between utilities, with a running indicator;
+- utilities start on click (lazy launch);
+- full functionality of the standalone versions;
+- **auto-shutdown**: close the tab and the hub plus all utilities exit after ~15 seconds.
+
+## Run
+`Запуск.bat` or double-click `admin_tools.py` → http://localhost:5040. Standalone utilities are in the `tools/` folder.
+
+---
+
+# Admin Tools
 
 Админ-центр Windows: **Startup Manager**, **Service Watchdog**, **Hosts Editor**, **Password Generator** — в одном окне с боковым меню.
 
