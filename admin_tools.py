@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Admin Tools — Админ-центр: автозагрузка, службы, hosts — всё в одном окне.
-Веб-интерфейс: http://localhost:5040
+Веб-интерфейс: http://localhost:5060
 Закрыли вкладку — хаб и все утилиты выключаются сами (heartbeat, ~15 сек).
 """
 import ctypes
@@ -15,7 +15,7 @@ import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-PORT = 5040
+PORT = 5060
 HEARTBEAT_TIMEOUT_SEC = 15
 last_heartbeat = time.time()
 
@@ -52,6 +52,10 @@ def ensure_running(key):
         return True
     script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                           "tools", tool["script"])
+    if not os.path.isfile(script):
+        raise FileNotFoundError(
+            "Папка tools не найдена рядом с лаунчером. Похоже, файл запущен "
+            "прямо из архива - распакуйте ZIP целиком и запускайте из папки.")
     env = dict(os.environ, EMBEDDED="1", EMBED_PORT=str(tool["port"]))
     kwargs = {"env": env, "cwd": os.path.dirname(script),
               "creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
@@ -184,7 +188,18 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     hide_console()
-    webbrowser.open(f"http://localhost:{PORT}")
+    server = None
+    port = PORT
+    for cand in range(PORT, PORT + 5):
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", cand), Handler)
+            port = cand
+            break
+        except OSError:
+            continue
+    if server is None:
+        raise SystemExit(f"Порты {PORT}-{PORT + 4} заняты - закройте лишние копии")
+    webbrowser.open(f"http://localhost:{port}")
 
     def watchdog():
         while True:
@@ -194,7 +209,7 @@ def main():
                 os._exit(0)
 
     threading.Thread(target=watchdog, daemon=True).start()
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    server.serve_forever()
 
 
 if __name__ == "__main__":

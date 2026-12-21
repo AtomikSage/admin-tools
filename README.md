@@ -11,7 +11,7 @@ Windows admin hub: **Startup Manager**, **Service Watchdog**, **Hosts Editor**, 
 - **auto-shutdown**: close the tab and the hub plus all utilities exit after ~15 seconds.
 
 ## Run
-`Запуск.bat` or double-click `admin_tools.py` → http://localhost:5040. Standalone utilities are in the `tools/` folder.
+`Запуск.bat` or double-click `admin_tools.py` → http://localhost:5060. Standalone utilities are in the `tools/` folder.
 
 ---
 
@@ -28,4 +28,4 @@ Windows admin hub: **Startup Manager**, **Service Watchdog**, **Hosts Editor**, 
 - **автовыключение**: закрыли вкладку — хаб и все утилиты завершаются через ~15 секунд.
 
 ## Запуск
-`Запуск.bat` или двойной клик по `admin_tools.py` → http://localhost:5040. Отдельные утилиты — в папке `tools/`.
+`Запуск.bat` или двойной клик по `admin_tools.py` → http://localhost:5060. Отдельные утилиты — в папке `tools/`.
