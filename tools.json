@@ -1,23 +1,14 @@
 ﻿{
-    "port":  5040,
-    "title":  "Admin Tools",
-    "desc":  "Админ-центр: автозагрузка, службы, hosts — всё в одном окне.",
-    "tools":  {
-                  "sm":  {
-                             "port":  5020,
-                             "script":  "startup_manager.py",
-                             "name":  "Startup Manager"
-                         },
-                  "wd":  {
-                             "port":  5021,
-                             "script":  "service_watchdog.py",
-                             "name":  "Service Watchdog"
-                         },
-                  "he":  {
-                             "port":  5022,
-                             "script":  "hosts_editor.py",
-                             "name":  "Hosts Editor"
-                         }
-              },
-    "file":  "admin_tools.py"
+    "port": 5040,
+    "title": "Admin Tools",
+    "desc": "Админ-центр: автозагрузка, службы, hosts, переменные окружения, батарея — всё в одном окне.",
+    "tools": {
+        "sm": {"port": 5020, "script": "startup_manager.py", "name": "Startup Manager"},
+        "wd": {"port": 5021, "script": "service_watchdog.py", "name": "Service Watchdog"},
+        "he": {"port": 5022, "script": "hosts_editor.py", "name": "Hosts Editor"},
+        "pg": {"port": 5001, "script": "password_generator.py", "name": "Password Generator"},
+        "env": {"port": 5023, "script": "env_editor.py", "name": "Env Editor"},
+        "bat": {"port": 5024, "script": "battery_report.py", "name": "Battery Report"}
+    },
+    "file": "admin_tools.py"
 }

@@ -23,7 +23,9 @@ TOOLS = {
     "sm": {"name": "Startup Manager", "port": 5020, "script": "startup_manager.py"},
     "wd": {"name": "Service Watchdog", "port": 5021, "script": "service_watchdog.py"},
     "he": {"name": "Hosts Editor", "port": 5022, "script": "hosts_editor.py"},
-    "pg": {"name": "Password Generator", "port": 5001, "script": "password_generator.py"}
+    "pg": {"name": "Password Generator", "port": 5001, "script": "password_generator.py"},
+    "env": {"name": "Env Editor", "port": 5023, "script": "env_editor.py"},
+    "bat": {"name": "Battery Report", "port": 5024, "script": "battery_report.py"}
 }
 procs = {}
 procs_lock = threading.Lock()
@@ -107,6 +109,8 @@ HTML = r"""<!DOCTYPE html>
   <div class="item" id="item-wd" onclick="pick('wd', 5021)"><span class="dot"></span>Service Watchdog</div>
   <div class="item" id="item-he" onclick="pick('he', 5022)"><span class="dot"></span>Hosts Editor</div>
   <div class="item" id="item-pg" onclick="pick('pg', 5001)"><span class="dot"></span>Password Generator</div>
+  <div class="item" id="item-env" onclick="pick('env', 5023)"><span class="dot"></span>Env Editor</div>
+  <div class="item" id="item-bat" onclick="pick('bat', 5024)"><span class="dot"></span>Battery Report</div>
   <div class="hint">Все утилиты — локально (127.0.0.1).<br>Закрыли вкладку — всё выключается само.</div>
 </div>
 <iframe id="frame"></iframe>
